@@ -1,4 +1,4 @@
-Planejamento das iterações do **Ouvi.AI**, seguindo o modelo da disciplina ([exemplo 2020-2](https://github.com/ES2-UFPI/2020-2/wiki/Planejamento-das-Itera%C3%A7%C3%B5es)). Sprints de duas semanas (o 1º começa em 15/10/2026); estimativas em pontos com Planning Poker (escala de Fibonacci: 1, 2, 3, 5, 8, 13). As issues dos sprints futuros são abertas no Sprint Planning de cada sprint.
+Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º começa em 15/10/2026); estimativas em pontos com Planning Poker (escala de Fibonacci: 1, 2, 3, 5, 8, 13). As issues dos sprints futuros são abertas no Sprint Planning de cada sprint.
 
 # Atalhos
 - [1ª Iteração](#1ª-iteração) (15/10 a 27/10)
