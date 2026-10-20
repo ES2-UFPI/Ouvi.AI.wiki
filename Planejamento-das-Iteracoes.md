@@ -12,6 +12,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 | --- | --- | --- | --- |
 | 15/10/2026 | 0.1 | Sprint 1: Planejamento | [Allyson Kawã](https://github.com/Devallyson) |
 | 15/10/2026 | 0.2 | Planejamento das iterações 2, 3 e 4 | [Allyson Kawã](https://github.com/Devallyson) |
+| 20/10/2026 | 0.3 | Sprint 1: atualiza tarefas finalizadas | [Allyson Kawã](https://github.com/Devallyson) |
 
 # Papéis da equipe
 | Papel | Nome |
@@ -47,13 +48,13 @@ A liderança muda a cada sprint (ver "Informações do Sprint" de cada iteraçã
 
 | Backlog Item | Atividade | Issues | Pontos | Finalizada |
 |:---|:---|:---|:---|:---|
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar Dockerfile da API | [#19](https://github.com/ES2-UFPI/Ouvi.AI/issues/19) | 2 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar docker-compose com API, PostgreSQL e MinIO | [#20](https://github.com/ES2-UFPI/Ouvi.AI/issues/20) | 3 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar .env.example e incluir .env no .gitignore | [#21](https://github.com/ES2-UFPI/Ouvi.AI/issues/21) | 1 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar esqueleto FastAPI com módulos e rota /health | [#22](https://github.com/ES2-UFPI/Ouvi.AI/issues/22) | 2 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Configurar SQLAlchemy, Alembic e Settings | [#23](https://github.com/ES2-UFPI/Ouvi.AI/issues/23) | 3 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar projeto Vite + React + TypeScript + Tailwind | [#24](https://github.com/ES2-UFPI/Ouvi.AI/issues/24) | 2 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Escrever README de execução local | [#25](https://github.com/ES2-UFPI/Ouvi.AI/issues/25) | 1 | <ul><li>[ ] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar Dockerfile da API | [#19](https://github.com/ES2-UFPI/Ouvi.AI/issues/19) | 2 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar docker-compose com API, PostgreSQL e MinIO | [#20](https://github.com/ES2-UFPI/Ouvi.AI/issues/20) | 3 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar .env.example e incluir .env no .gitignore | [#21](https://github.com/ES2-UFPI/Ouvi.AI/issues/21) | 1 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar esqueleto FastAPI com módulos e rota /health | [#22](https://github.com/ES2-UFPI/Ouvi.AI/issues/22) | 2 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Configurar SQLAlchemy, Alembic e Settings | [#23](https://github.com/ES2-UFPI/Ouvi.AI/issues/23) | 3 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar projeto Vite + React + TypeScript + Tailwind | [#24](https://github.com/ES2-UFPI/Ouvi.AI/issues/24) | 2 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Escrever README de execução local | [#25](https://github.com/ES2-UFPI/Ouvi.AI/issues/25) | 1 | <ul><li>[x] </li></ul> |
 | [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar modelo User, migração e UserRepository | [#26](https://github.com/ES2-UFPI/Ouvi.AI/issues/26) | 2 | <ul><li>[ ] </li></ul> |
 | [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Implementar POST /auth/register com hash argon2 | [#27](https://github.com/ES2-UFPI/Ouvi.AI/issues/27) | 3 | <ul><li>[ ] </li></ul> |
 | [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Implementar POST /auth/login e /auth/refresh com JWT | [#28](https://github.com/ES2-UFPI/Ouvi.AI/issues/28) | 5 | <ul><li>[ ] </li></ul> |
