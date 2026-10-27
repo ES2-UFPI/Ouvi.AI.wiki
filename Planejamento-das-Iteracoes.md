@@ -14,6 +14,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 | 15/10/2026 | 0.2 | Planejamento das iterações 2, 3 e 4 | [Allyson Kawã](https://github.com/Devallyson) |
 | 20/10/2026 | 0.3 | Sprint 1: atualiza tarefas finalizadas | [Allyson Kawã](https://github.com/Devallyson) |
 | 27/10/2026 | 0.4 | Sprint 1: atualiza tarefas finalizadas (#26 a #36) e registra as tarefas adiantadas da 2ª Iteração (#58 a #67) | [Allyson Kawã](https://github.com/Devallyson) |
+| 28/10/2026 | 0.5 | Sprint 1: avaliação da equipe | [Allyson Kawã](https://github.com/Devallyson) |
 
 # Papéis da equipe
 | Papel | Nome |
@@ -86,11 +87,13 @@ Com as tarefas do Sprint 1 concluídas antes do prazo, a equipe adiantou tarefas
 
 
 ## Avaliação do Desempenho
+Cada integrante tem 1 ponto; o total da equipe é 3 pontos (3 integrantes). Todos trabalharam de forma equilibrada, por isso a pontuação é igual.
+
 | Membro | Desempenho | Avaliação |
 |:---|:---|:---|
-| Allyson | ... | ... |
-| Jeovando | ... | ... |
-| Arielly | ... | ... |
+| [Allyson Kawã Santos da Silva](https://github.com/Devallyson) | Líder do Sprint: conduziu o planejamento, as dailies e a documentação da iteração na wiki. Backend: modelo User e UserRepository ([#26](https://github.com/ES2-UFPI/Ouvi.AI/issues/26)), modelo ListeningFilter com regras em JSONB ([#32](https://github.com/ES2-UFPI/Ouvi.AI/issues/32)) e CRUD de filtros em /filters ([#33](https://github.com/ES2-UFPI/Ouvi.AI/issues/33)). Adiantou da 2ª Iteração a interface ObjectStorage com MinIO ([#58](https://github.com/ES2-UFPI/Ouvi.AI/issues/58)) e o streaming de áudio com URL assinada e HTTP Range ([#60](https://github.com/ES2-UFPI/Ouvi.AI/issues/60)). Criou o workflow que fecha as issues no merge. 10 revisões de PR. | 1 |
+| [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) | Dono do Produto. Backend: Dockerfile da API ([#19](https://github.com/ES2-UFPI/Ouvi.AI/issues/19)), esqueleto FastAPI ([#22](https://github.com/ES2-UFPI/Ouvi.AI/issues/22)), SQLAlchemy, Alembic e Settings ([#23](https://github.com/ES2-UFPI/Ouvi.AI/issues/23)), cadastro, login/refresh com JWT e get_current_user ([#27](https://github.com/ES2-UFPI/Ouvi.AI/issues/27), [#28](https://github.com/ES2-UFPI/Ouvi.AI/issues/28), [#29](https://github.com/ES2-UFPI/Ouvi.AI/issues/29)) e GET /stories ([#34](https://github.com/ES2-UFPI/Ouvi.AI/issues/34)). Adiantou da 2ª Iteração todo o processamento de texto: modelos Segment e Annotation, seed das histórias, detector de phrasal verbs com spaCy, TextAnnotator com alinhamento PT/EN e GET /stories/{id}/segments ([#63](https://github.com/ES2-UFPI/Ouvi.AI/issues/63) a [#67](https://github.com/ES2-UFPI/Ouvi.AI/issues/67)). Fez o merge na main e a release v0.1.0 com as release notes. 13 revisões de PR. | 1 |
+| [Arielly Cristiny Rodrigues dos Santos](https://github.com/AriellyCris) | Infraestrutura e frontend: docker-compose ([#20](https://github.com/ES2-UFPI/Ouvi.AI/issues/20)), .env.example ([#21](https://github.com/ES2-UFPI/Ouvi.AI/issues/21)), projeto Vite + React + TypeScript + Tailwind ([#24](https://github.com/ES2-UFPI/Ouvi.AI/issues/24)), README ([#25](https://github.com/ES2-UFPI/Ouvi.AI/issues/25)), telas de login e cadastro ([#30](https://github.com/ES2-UFPI/Ouvi.AI/issues/30)), token e rota protegida ([#31](https://github.com/ES2-UFPI/Ouvi.AI/issues/31)), tela do Filtro de Audição ([#35](https://github.com/ES2-UFPI/Ouvi.AI/issues/35)) e integração do filtro com a API ([#36](https://github.com/ES2-UFPI/Ouvi.AI/issues/36)). Adiantou da 2ª Iteração o player de áudio, a página do player com o botão "Ouvir" e os testes com Vitest ([#59](https://github.com/ES2-UFPI/Ouvi.AI/issues/59), [#61](https://github.com/ES2-UFPI/Ouvi.AI/issues/61), [#62](https://github.com/ES2-UFPI/Ouvi.AI/issues/62)). 5 revisões de PR. | 1 |
 
 ## Sprint Review
 
