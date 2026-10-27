@@ -14,7 +14,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 | 15/10/2026 | 0.2 | Planejamento das iterações 2, 3 e 4 | [Allyson Kawã](https://github.com/Devallyson) |
 | 20/10/2026 | 0.3 | Sprint 1: atualiza tarefas finalizadas | [Allyson Kawã](https://github.com/Devallyson) |
 | 27/10/2026 | 0.4 | Sprint 1: atualiza tarefas finalizadas (#26 a #36) e registra as tarefas adiantadas da 2ª Iteração (#58 a #67) | [Allyson Kawã](https://github.com/Devallyson) |
-| 28/10/2026 | 0.5 | Sprint 1: avaliação da equipe | [Allyson Kawã](https://github.com/Devallyson) |
+| 27/10/2026 | 0.5 | Sprint 1: avaliação da equipe | [Allyson Kawã](https://github.com/Devallyson) |
 
 # Papéis da equipe
 | Papel | Nome |
