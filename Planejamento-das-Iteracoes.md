@@ -13,6 +13,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 | 15/10/2026 | 0.1 | Sprint 1: Planejamento | [Allyson Kawã](https://github.com/Devallyson) |
 | 15/10/2026 | 0.2 | Planejamento das iterações 2, 3 e 4 | [Allyson Kawã](https://github.com/Devallyson) |
 | 20/10/2026 | 0.3 | Sprint 1: atualiza tarefas finalizadas | [Allyson Kawã](https://github.com/Devallyson) |
+| 27/10/2026 | 0.4 | Sprint 1: atualiza tarefas finalizadas (#26 a #36) e registra as tarefas adiantadas da 2ª Iteração (#58 a #67) | [Allyson Kawã](https://github.com/Devallyson) |
 
 # Papéis da equipe
 | Papel | Nome |
@@ -55,17 +56,33 @@ A liderança muda a cada sprint (ver "Informações do Sprint" de cada iteraçã
 | [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Configurar SQLAlchemy, Alembic e Settings | [#23](https://github.com/ES2-UFPI/Ouvi.AI/issues/23) | 3 | <ul><li>[x] </li></ul> |
 | [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Criar projeto Vite + React + TypeScript + Tailwind | [#24](https://github.com/ES2-UFPI/Ouvi.AI/issues/24) | 2 | <ul><li>[x] </li></ul> |
 | [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Escrever README de execução local | [#25](https://github.com/ES2-UFPI/Ouvi.AI/issues/25) | 1 | <ul><li>[x] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar modelo User, migração e UserRepository | [#26](https://github.com/ES2-UFPI/Ouvi.AI/issues/26) | 2 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Implementar POST /auth/register com hash argon2 | [#27](https://github.com/ES2-UFPI/Ouvi.AI/issues/27) | 3 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Implementar POST /auth/login e /auth/refresh com JWT | [#28](https://github.com/ES2-UFPI/Ouvi.AI/issues/28) | 5 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar dependência get_current_user para rotas protegidas | [#29](https://github.com/ES2-UFPI/Ouvi.AI/issues/29) | 2 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar telas de login e cadastro | [#30](https://github.com/ES2-UFPI/Ouvi.AI/issues/30) | 5 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Guardar o token e criar rota protegida com redirecionamento | [#31](https://github.com/ES2-UFPI/Ouvi.AI/issues/31) | 3 | <ul><li>[ ] </li></ul> |
-| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Criar modelo ListeningFilter com regras em JSONB e migração | [#32](https://github.com/ES2-UFPI/Ouvi.AI/issues/32) | 3 | <ul><li>[ ] </li></ul> |
-| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Implementar CRUD de filtros em /filters | [#33](https://github.com/ES2-UFPI/Ouvi.AI/issues/33) | 5 | <ul><li>[ ] </li></ul> |
-| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Implementar GET /stories com lista simples de histórias | [#34](https://github.com/ES2-UFPI/Ouvi.AI/issues/34) | 2 | <ul><li>[ ] </li></ul> |
-| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Criar tela do Filtro de Audição | [#35](https://github.com/ES2-UFPI/Ouvi.AI/issues/35) | 5 | <ul><li>[ ] </li></ul> |
-| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Salvar e carregar o filtro pela API | [#36](https://github.com/ES2-UFPI/Ouvi.AI/issues/36) | 3 | <ul><li>[ ] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar modelo User, migração e UserRepository | [#26](https://github.com/ES2-UFPI/Ouvi.AI/issues/26) | 2 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Implementar POST /auth/register com hash argon2 | [#27](https://github.com/ES2-UFPI/Ouvi.AI/issues/27) | 3 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Implementar POST /auth/login e /auth/refresh com JWT | [#28](https://github.com/ES2-UFPI/Ouvi.AI/issues/28) | 5 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar dependência get_current_user para rotas protegidas | [#29](https://github.com/ES2-UFPI/Ouvi.AI/issues/29) | 2 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Criar telas de login e cadastro | [#30](https://github.com/ES2-UFPI/Ouvi.AI/issues/30) | 5 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Guardar o token e criar rota protegida com redirecionamento | [#31](https://github.com/ES2-UFPI/Ouvi.AI/issues/31) | 3 | <ul><li>[x] </li></ul> |
+| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Criar modelo ListeningFilter com regras em JSONB e migração | [#32](https://github.com/ES2-UFPI/Ouvi.AI/issues/32) | 3 | <ul><li>[x] </li></ul> |
+| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Implementar CRUD de filtros em /filters | [#33](https://github.com/ES2-UFPI/Ouvi.AI/issues/33) | 5 | <ul><li>[x] </li></ul> |
+| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Implementar GET /stories com lista simples de histórias | [#34](https://github.com/ES2-UFPI/Ouvi.AI/issues/34) | 2 | <ul><li>[x] </li></ul> |
+| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Criar tela do Filtro de Audição | [#35](https://github.com/ES2-UFPI/Ouvi.AI/issues/35) | 5 | <ul><li>[x] </li></ul> |
+| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Salvar e carregar o filtro pela API | [#36](https://github.com/ES2-UFPI/Ouvi.AI/issues/36) | 3 | <ul><li>[x] </li></ul> |
+
+## Tarefas adiantadas da 2ª Iteração
+Com as tarefas do Sprint 1 concluídas antes do prazo, a equipe adiantou tarefas da 2ª Iteração. Elas não entram nos 52 pontos do Sprint 1.
+
+| Backlog Item | Atividade | Issues | Responsável | Finalizada |
+|:---|:---|:---|:---|:---|
+| [US05 - Player](https://github.com/ES2-UFPI/Ouvi.AI/issues/6) | Criar interface ObjectStorage e adaptador S3Storage (MinIO) | [#58](https://github.com/ES2-UFPI/Ouvi.AI/issues/58) | [Allyson](https://github.com/Devallyson) | <ul><li>[x] </li></ul> |
+| [US05 - Player](https://github.com/ES2-UFPI/Ouvi.AI/issues/6) | Criar player de áudio com play/pausa, avanço/retorno de 15 s e velocidade | [#59](https://github.com/ES2-UFPI/Ouvi.AI/issues/59) | [Arielly](https://github.com/AriellyCris) | <ul><li>[x] </li></ul> |
+| [US05 - Player](https://github.com/ES2-UFPI/Ouvi.AI/issues/6) | Implementar endpoint de streaming de áudio com suporte a HTTP Range | [#60](https://github.com/ES2-UFPI/Ouvi.AI/issues/60) | [Allyson](https://github.com/Devallyson) | <ul><li>[x] </li></ul> |
+| [US05 - Player](https://github.com/ES2-UFPI/Ouvi.AI/issues/6) | Criar o botão "Ouvir" no filtro e a página do player | [#61](https://github.com/ES2-UFPI/Ouvi.AI/issues/61) | [Arielly](https://github.com/AriellyCris) | <ul><li>[x] </li></ul> |
+| [US05 - Player](https://github.com/ES2-UFPI/Ouvi.AI/issues/6) | Configurar Vitest e testar o player | [#62](https://github.com/ES2-UFPI/Ouvi.AI/issues/62) | [Arielly](https://github.com/AriellyCris) | <ul><li>[x] </li></ul> |
+| [US06 - Processamento de Texto](https://github.com/ES2-UFPI/Ouvi.AI/issues/7) | Criar modelos Segment e Annotation, estender Story e criar migração | [#63](https://github.com/ES2-UFPI/Ouvi.AI/issues/63) | [Jeovando](https://github.com/JeovandoJr) | <ul><li>[x] </li></ul> |
+| [US06 - Processamento de Texto](https://github.com/ES2-UFPI/Ouvi.AI/issues/7) | Cadastrar histórias bilíngues segmentadas em frases (seed) | [#64](https://github.com/ES2-UFPI/Ouvi.AI/issues/64) | [Jeovando](https://github.com/JeovandoJr) | <ul><li>[x] </li></ul> |
+| [US06 - Processamento de Texto](https://github.com/ES2-UFPI/Ouvi.AI/issues/7) | Implementar detector de phrasal verbs com spaCy como Strategy | [#65](https://github.com/ES2-UFPI/Ouvi.AI/issues/65) | [Jeovando](https://github.com/JeovandoJr) | <ul><li>[x] </li></ul> |
+| [US06 - Processamento de Texto](https://github.com/ES2-UFPI/Ouvi.AI/issues/7) | Criar TextAnnotator, alinhamento PT/EN e comando de anotação | [#66](https://github.com/ES2-UFPI/Ouvi.AI/issues/66) | [Jeovando](https://github.com/JeovandoJr) | <ul><li>[x] </li></ul> |
+| [US06 - Processamento de Texto](https://github.com/ES2-UFPI/Ouvi.AI/issues/7) | Implementar GET /stories/{id}/segments com os trechos candidatos | [#67](https://github.com/ES2-UFPI/Ouvi.AI/issues/67) | [Jeovando](https://github.com/JeovandoJr) | <ul><li>[x] </li></ul> |
 
 
 ## Avaliação do Desempenho
