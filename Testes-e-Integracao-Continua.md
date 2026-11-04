@@ -11,6 +11,7 @@ Como o **Ouvi.AI** é testado e como a integração contínua (CI) protege a `de
 | Data | Versão | Descrição | Ator |
 | --- | --- | --- | --- |
 | 03/11/2026 | 0.1 | Testes, TDD e integração contínua (2ª Iteração) | [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) |
+| 04/11/2026 | 0.2 | Números medidos na CI (cobertura e testes) e requisito de versão do Node | [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) |
 
 # Integração contínua
 O workflow [`ci.yml`](https://github.com/ES2-UFPI/Ouvi.AI/blob/develop/.github/workflows/ci.yml) roda no GitHub Actions **a cada pull request e a cada push na `develop` e na `main`**. Um push novo no mesmo PR cancela a execução anterior.
@@ -43,7 +44,7 @@ Ferramentas: `pytest`, `pytest-cov` e o `TestClient` do FastAPI. Cada teste roda
 | `test_storage.py` | 37 | `ObjectStorage` (memória e S3) |
 | `test_audio_signing.py`, `test_audio_ranges.py`, `test_audio_stream.py` | 54 | URL assinada, HTTP Range e streaming de áudio |
 
-**Total: 263 testes coletados** (261 passam, 1 pulado sem MinIO e 1 falha esperada documentada do detector). **Cobertura: 92%** (mínimo exigido na CI: 80%).
+**Total: 263 testes coletados.** Na máquina do desenvolvedor, com o MinIO no ar, 261 passam (mais 1 pulado e 1 falha esperada documentada do detector), com **cobertura de 92%**. Na CI, que não tem MinIO, 244 passam e 18 são pulados, com cobertura de **90,7%** (mínimo exigido: 80%).
 
 Duas fixtures ajudam a escrever testes de API (em `tests/conftest.py`):
 - `api`: cliente HTTP da API inteira, com a autenticação **real**.
@@ -64,7 +65,7 @@ Ferramentas: Vitest, Testing Library e `user-event`, em ambiente `jsdom`. Nenhum
 | `features/player/components/PlayerPage.test.tsx` | 8 | Página do player: carregamento, sucesso, erro e resumo do filtro |
 | `features/player/formatTime.test.ts` | 4 | Formatação do tempo |
 
-**Total: 56 testes.**
+**Total: 56 testes.** O Vitest 5 exige **Node 22.12 ou mais novo**: a CI usa o Node 24 (com o Node 20 os testes nem iniciam).
 
 # TDD: como escrevemos código novo
 Funcionalidade nova entra **pelo teste**, na ordem vermelho, verde e refatorar:

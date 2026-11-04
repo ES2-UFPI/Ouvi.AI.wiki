@@ -14,6 +14,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 | 27/10/2026 | 0.4 | Sprint 1: atualiza tarefas finalizadas (#26 a #36) e registra as tarefas adiantadas da 2ª Iteração (#58 a #67) | [Allyson Kawã](https://github.com/Devallyson) |
 | 27/10/2026 | 0.5 | Sprint 1: avaliação da equipe | [Allyson Kawã](https://github.com/Devallyson) |
 | 03/11/2026 | 0.6 | Sprint 2: planejamento da 2ª Iteração (05/11 a 17/11): novo líder, itens do backlog, atividades, estimativas e testes com integração contínua; remove do planejamento as iterações 3 e 4 | [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) |
+| 04/11/2026 | 0.7 | Sprint 2: marca as tarefas de testes e integração contínua como finalizadas ([PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116)) | [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) |
 
 # Papéis da equipe
 | Papel | Nome |
@@ -173,12 +174,12 @@ A velocidade da 1ª Iteração foi de cerca de 80 pontos (52 planejados e 27 adi
 | [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Retomar de onde parou (front) | [#98](https://github.com/ES2-UFPI/Ouvi.AI/issues/98) | 3 | <ul><li>[ ] </li></ul> |
 | [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Criar a seção "Continuar ouvindo" na tela inicial | [#99](https://github.com/ES2-UFPI/Ouvi.AI/issues/99) | 5 | <ul><li>[ ] </li></ul> |
 | [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Escrever os testes do progresso | [#100](https://github.com/ES2-UFPI/Ouvi.AI/issues/100) | 2 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Configurar integração contínua com GitHub Actions (backend e frontend) | a abrir | 3 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Escrever os testes de autenticação, conta e segurança (US02) | a abrir | 3 | <ul><li>[ ] </li></ul> |
-| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Escrever os testes de filtros, histórias e saúde da API (US04) | a abrir | 3 | <ul><li>[ ] </li></ul> |
-| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Escrever os testes do front-end: login, cadastro, rota protegida, cliente de API e player | a abrir | 5 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Medir a cobertura de testes e exigir o mínimo de 80% na CI | a abrir | 2 | <ul><li>[ ] </li></ul> |
-| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Documentar o fluxo de testes, TDD e CI (README e wiki) | a abrir | 2 | <ul><li>[ ] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Configurar integração contínua com GitHub Actions (backend e frontend) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 3 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Escrever os testes de autenticação, conta e segurança (US02) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 3 | <ul><li>[x] </li></ul> |
+| [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Escrever os testes de filtros, histórias e saúde da API (US04) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 3 | <ul><li>[x] </li></ul> |
+| [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Escrever os testes do front-end: login, cadastro, rota protegida, cliente de API e player | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 5 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Medir a cobertura de testes e exigir o mínimo de 80% na CI | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 2 | <ul><li>[x] </li></ul> |
+| [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Documentar o fluxo de testes, TDD e CI (README e wiki) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 2 | <ul><li>[x] </li></ul> |
 
 **Pontos por membro:** Allyson 32 · Jeovando 31 · Arielly 30 · **Total 93**
 
