@@ -162,6 +162,8 @@ classDiagram
 
 ## 5. Diagrama de sequência: gerar e tocar uma história com filtro
 
+> O diagrama abaixo foi atualizado com o que foi construído (geração em segundo plano, cache, URL assinada). Modelos, endpoints com exemplos e as decisões que mudaram estão em [Pipeline de Áudio](Pipeline-de-Audio).
+
 ```mermaid
 sequenceDiagram
     actor U as Usuário
@@ -181,23 +183,28 @@ sequenceDiagram
     loop para cada segmento (frase)
         F->>C: compose(segment, filter)
         C-->>F: texto composto (SSML com troca de idioma)
-        F->>DB: find_by_cache_key(hash)
-        alt já existe em cache
-            DB-->>F: AudioAsset
-        else não existe
-            F->>T: synthesize(texto composto, voice_id)
+        F->>DB: busca AudioBlob pela chave (SSML + voz + fornecedor + formato)
+        alt acerto no cache
+            DB-->>F: AudioBlob (arquivo já existe)
+        else erro no cache
+            F->>T: synthesize(SSML, voice_id)
             T-->>F: bytes de áudio
             F->>S: put(key, bytes)
-            S-->>F: url
-            F->>DB: save(AudioAsset, status=ready)
+            F->>DB: grava o AudioBlob
         end
+        F->>DB: AudioAsset da frase = ready (blob_id)
     end
 
     loop polling
-        FE->>R: GET /stories/{id}/audio/status
-        R-->>FE: segmentos prontos
+        FE->>R: GET /stories/{id}/audio/status?filter_id
+        R-->>FE: total, prontas, falhas e estado de cada frase
     end
-    FE->>U: Inicia reprodução assim que o 1º segmento estiver pronto
+    FE->>R: GET /audio/segments/{segment_id}?filter_id
+    R-->>FE: URL assinada (HMAC) do áudio da frase
+    FE->>R: GET /audio/stream (Range, sem token)
+    R->>S: lê o trecho pedido
+    R-->>FE: 206 Partial Content
+    FE->>U: Inicia reprodução assim que a 1ª frase estiver pronta
 ```
 
 ## 6. Diagrama de atividades: composição de uma frase
