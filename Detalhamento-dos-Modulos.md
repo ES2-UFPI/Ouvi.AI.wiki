@@ -9,13 +9,96 @@
 | **catalog** | Listar e buscar histórias, detalhar capítulos, expor segmentos anotados, importar e anotar histórias (NLP) | `StoryService`, `StoryRepository`, `Story`, `Segment`, `TextAnnotator` |
 | **filters** | Criar, salvar e reutilizar perfis de Filtro de Audição; validar regras | `FilterService`, `ListeningFilter`, `FilterRule` |
 | **audio** | Compor frases mistas, sintetizar, cachear, armazenar e servir o áudio; informar status | `AudioGenerationFacade`, `AudioComposer`, `SwapStrategy` (e variantes), `TTSProvider` (e adaptadores) |
-| **player** | Salvar e retomar posição, registrar histórico, velocidade preferida | `PlaybackService`, `PlaybackProgress` |
+| **player** (módulo `progress` no código) | Salvar e retomar posição, listar as histórias em andamento ("Continuar ouvindo") | `ProgressService`, `PlaybackProgressRepository`, `PlaybackProgress` |
 | **assessments** | Teste de nivelamento, quizzes por história, desafios, cálculo e atualização de nível | `PlacementService`, `QuizService`, `LevelCalculator`, `Challenge` |
 | **integrations** | Adaptadores de TTS, LLM, NLP e storage | `TTSProvider`, `LLMProvider`, `ObjectStorage` |
 
 ## 2. Modelo de dados (relacional)
 
 ![Modelo de dados](diagramas/03-modelo-er.png)
+
+### 2.1 Modelos implementados na 2ª Iteração
+
+O diagrama acima é o da arquitetura planejada. O `AudioBlob` (cache) e os endpoints de áudio estão em [Pipeline de Áudio](Pipeline-de-Audio). Abaixo estão as tabelas como foram implementadas (SQLAlchemy + Alembic). Os campos `kind` e `status` são texto com `CHECK`, e não enum do banco, para que um novo valor entre sem migração de tipo.
+
+#### `Story` e `Segment` (módulo `stories`, [#63](https://github.com/ES2-UFPI/Ouvi.AI/issues/63))
+
+| Tabela | Campo | Tipo | Observação |
+|:---|:---|:---|:---|
+| `stories` | `id` | inteiro | chave primária |
+| | `title` | texto (200) | |
+| | `description` | texto | opcional |
+| | `language` | texto (2) | idioma original do texto: `en` ou `pt` (padrão `en`) |
+| | `created_at` | data e hora | |
+| `segments` | `id` | inteiro | chave primária |
+| | `story_id` | inteiro | FK para `stories`, `ON DELETE CASCADE` |
+| | `position` | inteiro | ordem da frase na história, começando em 0 |
+| | `text_en` / `text_pt` | texto | a frase nos dois idiomas (um é a tradução do outro) |
+
+Restrições: `ck_stories_language` (`language IN ('en', 'pt')`), `uq_segments_story_position` (duas frases não ocupam a mesma posição na mesma história) e `ck_segments_position` (`position >= 0`). O texto da história é a junção dos segmentos, em ordem.
+
+#### `Annotation` (módulo `stories`, [#63](https://github.com/ES2-UFPI/Ouvi.AI/issues/63) e [#66](https://github.com/ES2-UFPI/Ouvi.AI/issues/66))
+
+Trecho de uma frase candidato à troca de idioma, localizado no texto em inglês e no texto em português.
+
+| Campo | Tipo | Observação |
+|:---|:---|:---|
+| `id` | inteiro | chave primária |
+| `segment_id` | inteiro | FK para `segments`, `ON DELETE CASCADE` |
+| `kind` | texto (30) | tipo do trecho; hoje só `phrasal_verb` |
+| `lemma` | texto (100) | forma de dicionário, ex.: `turn off` |
+| `en_start`, `en_end` | inteiro | posição em caracteres no `text_en`, com fim exclusivo (`text_en[en_start:en_end] == en_text`) |
+| `en_text` | texto (200) | trecho exato em inglês, ex.: `turned the light off` |
+| `pt_start`, `pt_end`, `pt_text` | inteiro, inteiro, texto (200) | equivalente no `text_pt`; nulos quando o trecho ainda não foi alinhado |
+| `extra` | JSONB | dados extras do detector, ex.: `{"separable": true}` |
+
+Restrições: `ck_annotations_en_span` (`en_start >= 0 AND en_end > en_start`), `ck_annotations_pt_span` (os três campos `pt_*` são preenchidos juntos ou ficam todos nulos, e o intervalo é válido) e o índice `ix_annotations_segment_kind` (`segment_id`, `kind`). Só os trechos alinhados (com `pt_*`) podem ser trocados.
+
+#### `AudioAsset` (módulo `audio`, [#84](https://github.com/ES2-UFPI/Ouvi.AI/issues/84))
+
+O áudio de **uma frase**, composto por um conjunto de regras de filtro e falado por uma voz. O áudio depende das **regras** do filtro (pelo `rules_hash`), e não do filtro em si: dois filtros com as mesmas regras usam o mesmo áudio. O arquivo fica no armazenamento de objetos (MinIO); a tabela guarda só a chave dele.
+
+| Campo | Tipo | Observação |
+|:---|:---|:---|
+| `id` | inteiro | chave primária |
+| `story_id` | inteiro | FK para `stories`, `ON DELETE CASCADE` |
+| `segment_id` | inteiro | FK para `segments`, `ON DELETE CASCADE` |
+| `rules_hash` | texto (64) | SHA-256 em hexadecimal das regras do filtro serializadas em JSON canônico (chaves ordenadas) |
+| `voice_id` | texto (100) | voz usada na síntese |
+| `status` | texto (20) | `pending`, `generating`, `ready` ou `failed` (padrão `pending`) |
+| `storage_key` | texto (500) | chave do arquivo no armazenamento; preenchida quando fica pronto |
+| `format` | texto (10) | `wav` ou `mp3` |
+| `duration_ms` | inteiro | duração do áudio |
+| `error` | texto | último erro (só a mensagem do `TTSError`, que nunca traz a chave do fornecedor) |
+| `attempts` | inteiro | quantas vezes a geração começou |
+| `created_at`, `updated_at` | data e hora | `updated_at` muda a cada transição de estado |
+
+Restrições:
+- `uq_audio_assets_segment_rules_voice`: uma frase tem um único áudio por regras e voz (também é a busca do `get_or_create`).
+- `ix_audio_assets_story_rules_voice`: índice para o status da história inteira.
+- `ck_audio_assets_status`: só os quatro estados.
+- `ck_audio_assets_ready_has_file`: um áudio `ready` precisa de `storage_key`, `format` e `duration_ms`.
+- `ck_audio_assets_duration` (`duration_ms` nulo ou `>= 0`) e `ck_audio_assets_attempts` (`attempts >= 0`).
+
+Transições feitas pelo `AudioAssetRepository`: `pending/failed → generating` (soma uma tentativa), `generating → ready`, `generating → failed`, `generating/failed → pending`. O `reset_stale()` devolve para `pending` as frases presas em `generating` (a API reiniciou no meio da geração). A chave do arquivo segue o formato `stories/{story_id}/audio/{rules_hash}/{voice_id}/{segment_id}.{formato}`.
+
+#### `PlaybackProgress` (módulo `progress`, [#95](https://github.com/ES2-UFPI/Ouvi.AI/issues/95))
+
+Onde o usuário parou numa história: **a frase e o ponto dentro dela**, e não os segundos do arquivo inteiro. Cada filtro gera um áudio de duração diferente, então "minuto 3" não significa a mesma coisa com outro filtro; já "frase 12, 1,5 s depois do começo dela" vale para qualquer filtro.
+
+| Campo | Tipo | Observação |
+|:---|:---|:---|
+| `id` | inteiro | chave primária |
+| `user_id` | inteiro | FK para `users`, `ON DELETE CASCADE` |
+| `story_id` | inteiro | FK para `stories`, `ON DELETE CASCADE` |
+| `filter_id` | inteiro | FK para `listening_filters`, `ON DELETE SET NULL` (apagar o filtro mantém o progresso); opcional |
+| `segment_position` | inteiro | a frase em que parou (mesma numeração de `Segment.position`) |
+| `offset_ms` | inteiro | milissegundos depois do começo da frase |
+| `completed` | booleano | chegou ao fim da história (padrão `false`) |
+| `client_time` | data e hora | quando o front gravou (relógio do navegador) |
+| `created_at`, `updated_at` | data e hora | |
+
+Restrições: `uq_playback_progress_user_story` (um único progresso por usuário e história: gravar de novo atualiza o mesmo registro), `ck_playback_progress_segment_position` e `ck_playback_progress_offset` (valores `>= 0`) e o índice `ix_playback_progress_user_client_time`, que ordena o "Continuar ouvindo". Uma gravação com `client_time` mais antigo que o salvo não sobrescreve a mais nova.
 
 ## 3. Módulo `audio` (crítico): diagrama de classes
 
@@ -36,7 +119,7 @@ classDiagram
         -tts: TTSProvider
         -storage: ObjectStorage
         -assets: AudioAssetRepository
-        +generate(story_id, filter_id) None
+        +generate(story_id, rules, user_id) GenerationResult
         +get_segment_audio(segment_id, filter_id) AudioAsset
     }
 
@@ -276,3 +359,39 @@ O nível calculado alimenta o filtro: `HardWordStrategy` e `AdvancedVocabStrateg
 | 6 | **Singleton** | `Settings` com `@lru_cache`, clientes HTTP e pool de conexões | Configuração e recursos únicos; no FastAPI o `Depends()` gerencia o ciclo de vida |
 
 Os três primeiros (Strategy, Facade e Adapter) são os centrais do projeto, todos com marcação nos diagramas de classe acima.
+
+## 9. Endpoints da 2ª Iteração: progresso de reprodução
+
+Implementados em [#96](https://github.com/ES2-UFPI/Ouvi.AI/issues/96) / [PR #125](https://github.com/ES2-UFPI/Ouvi.AI/pull/125). Todas exigem token.
+
+| Método e rota | O que faz |
+|:---|:---|
+| `GET /stories/{story_id}/progress` | Onde o usuário parou: `200` com o progresso, ou `204` (sem corpo) se ele nunca ouviu |
+| `PUT /stories/{story_id}/progress` | Cria na primeira vez e atualiza nas seguintes, sem duplicar |
+| `DELETE /stories/{story_id}/progress` | Apaga o progresso ("Recomeçar"); `204` mesmo se não havia progresso |
+| `GET /progress/recent?limit=10` | "Continuar ouvindo": histórias em andamento (não concluídas), da mais recente para a mais antiga; `limit` de 1 a 50, padrão 10 |
+
+```http
+PUT /stories/1/progress
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{"segment_position": 8, "offset_ms": 1500, "client_time": "2026-11-12T10:00:00Z", "filter_id": 3, "completed": false}
+```
+
+```json
+{
+  "story_id": 1, "filter_id": 3, "segment_position": 8, "offset_ms": 1500, "completed": false,
+  "client_time": "2026-11-12T10:00:00Z", "updated_at": "2026-11-12T10:00:01Z"
+}
+```
+
+- `segment_position` começa em 0, igual a `segments[].position`; `offset_ms` são os milissegundos depois do começo da frase.
+- `client_time` precisa de fuso horário. Um `PUT` com `client_time` mais antigo que o salvo não sobrescreve nada, e a resposta é sempre o progresso que ficou valendo no banco.
+- `filter_id` e `completed` são opcionais.
+
+| Resposta | Quando |
+|:---|:---|
+| `401` | sem token |
+| `404` | história inexistente, ou filtro inexistente ou de outro usuário |
+| `422` | `segment_position` além da última frase da história, valores negativos ou `client_time` sem fuso |

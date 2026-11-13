@@ -124,6 +124,22 @@ Player          API (router)       Facade (segundo plano)        TTS / Storage
 
 ## Prova de conceito do TTS real (#81)
 
-Pendente: depende da chave da Azure e do PR do adaptador (#128). Quando for feita, registre aqui: voz escolhida,
-latência por frase, custo por 1.000 caracteres (alimenta `TTS_COST_PER_1K_CHARS`) e qualidade da troca de idioma
-por SSML (`<lang xml:lang="en-US">`).
+Feita em 12/11/2026 com o `AzureTTSAdapter` ([PR #128](https://github.com/ES2-UFPI/Ouvi.AI/pull/128)), recurso em
+`brazilsouth`, três vozes multilíngues e três frases no formato do compositor (base em português com trechos em inglês,
+e o contrário). O relatório completo, com a latência por frase e a nota de naturalidade de cada pessoa, está em
+[`docs/poc-tts.md`](https://github.com/ES2-UFPI/Ouvi.AI/blob/develop/docs/poc-tts.md).
+
+| Voz | Latência mediana por frase |
+|---|---:|
+| `pt-BR-ThalitaMultilingualNeural` | 390 ms |
+| `en-US-AvaMultilingualNeural` | 187 ms |
+| `en-US-AndrewMultilingualNeural` | 214 ms |
+
+- **Troca de idioma:** `<lang xml:lang="en-US">` dentro do `<speak>` troca o idioma mantendo a mesma voz, numa única chamada.
+- **Custo:** o plano gratuito (F0) dá 500 mil caracteres por mês; no pago, US$ 0,015 por 1.000 caracteres
+  (`TTS_COST_PER_1K_CHARS=0.015`). A rodada completa gastou 1.935 caracteres; uma história fica entre US$ 0,02 e 0,05,
+  e o cache faz cada frase ser sintetizada uma vez só.
+- **Teste real:** o teste manual do adaptador sintetiza uma frase com troca de idioma e confere que o MP3 toca e que
+  `duration_ms` bate com a duração do arquivo.
+- **Decisão:** Azure Speech como fornecedor, com `pt-BR-ThalitaMultilingualNeural` como voz padrão. Trocar a voz é só
+  mudar `TTS_VOICE_ID`.
