@@ -3,6 +3,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 # Atalhos
 - [1ª Iteração](#1ª-iteração) (15/10 a 27/10)
 - [2ª Iteração](#2ª-iteração) (05/11 a 17/11)
+- [Sprint Review da 2ª Iteração](#sprint-review)
 - [Decisões que mudaram em relação ao planejamento](#decisões-que-mudaram-em-relação-ao-planejamento)
 - [Backlog remanescente](#backlog-remanescente)
 
@@ -17,6 +18,7 @@ Planejamento das iterações do **Ouvi.AI**. Sprints de duas semanas (o 1º come
 | 03/11/2026 | 0.6 | Sprint 2: planejamento da 2ª Iteração (05/11 a 17/11): novo líder, itens do backlog, atividades, estimativas e testes com integração contínua; remove do planejamento as iterações 3 e 4 | [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) |
 | 04/11/2026 | 0.7 | Sprint 2: marca as tarefas de testes e integração contínua como finalizadas ([PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116)) | [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) |
 | 12/11/2026 | 0.8 | Sprint 2: liga cada tarefa ao PR que a implementa, marca #88 e #89 como finalizadas e registra as decisões que mudaram em relação ao planejamento ([#89](https://github.com/ES2-UFPI/Ouvi.AI/issues/89)) | [Allyson Kawã](https://github.com/Devallyson) |
+| 17/11/2026 | 0.9 | Sprint 2: marca as tarefas finalizadas (#81, #97 a #115), registra o Sprint Review, a release v0.2.0 e a avaliação da equipe | [Allyson Kawã](https://github.com/Devallyson) |
 
 # Papéis da equipe
 | Papel | Nome |
@@ -137,7 +139,7 @@ A velocidade da 1ª Iteração foi de cerca de 80 pontos (52 planejados e 27 adi
 | Backlog Item | Atividade | Issues | Pontos | Finalizada |
 |:---|:---|:---|:---|:---|
 | [US07 - Áudio Bilíngue (Cenário A)](https://github.com/ES2-UFPI/Ouvi.AI/issues/8) | Criar interface TTSProvider, FakeTTSProvider (com tons audíveis) e fábrica por configuração | [#80](https://github.com/ES2-UFPI/Ouvi.AI/issues/80) · [PR #118](https://github.com/ES2-UFPI/Ouvi.AI/pull/118) | 2 | <ul><li>[x] </li></ul> |
-| [US07 - Áudio Bilíngue (Cenário A)](https://github.com/ES2-UFPI/Ouvi.AI/issues/8) | Implementar adaptador de TTS real (Azure) com troca de idioma por SSML e prova de conceito | [#81](https://github.com/ES2-UFPI/Ouvi.AI/issues/81) · [PR #128](https://github.com/ES2-UFPI/Ouvi.AI/pull/128) | 5 | <ul><li>[ ] </li></ul> |
+| [US07 - Áudio Bilíngue (Cenário A)](https://github.com/ES2-UFPI/Ouvi.AI/issues/8) | Implementar adaptador de TTS real (Azure) com troca de idioma por SSML e prova de conceito | [#81](https://github.com/ES2-UFPI/Ouvi.AI/issues/81) · [PR #128](https://github.com/ES2-UFPI/Ouvi.AI/pull/128) | 5 | <ul><li>[x] </li></ul> |
 | [US07 - Áudio Bilíngue (Cenário A)](https://github.com/ES2-UFPI/Ouvi.AI/issues/8) | Criar AudioComposer com SwapStrategy de phrasal verbs e geração de SSML | [#82](https://github.com/ES2-UFPI/Ouvi.AI/issues/82) · [PR #123](https://github.com/ES2-UFPI/Ouvi.AI/pull/123) | 5 | <ul><li>[x] </li></ul> |
 | [US07 - Áudio Bilíngue (Cenário A)](https://github.com/ES2-UFPI/Ouvi.AI/issues/8) | Implementar a prévia do texto com as trocas (sem gerar áudio) | [#83](https://github.com/ES2-UFPI/Ouvi.AI/issues/83) · [PR #124](https://github.com/ES2-UFPI/Ouvi.AI/pull/124) | 3 | <ul><li>[x] </li></ul> |
 | [US07 - Áudio Bilíngue (Cenário A)](https://github.com/ES2-UFPI/Ouvi.AI/issues/8) | Criar modelo AudioAsset, migração e repositório | [#84](https://github.com/ES2-UFPI/Ouvi.AI/issues/84) · [PR #119](https://github.com/ES2-UFPI/Ouvi.AI/pull/119) | 2 | <ul><li>[x] </li></ul> |
@@ -153,10 +155,10 @@ A velocidade da 1ª Iteração foi de cerca de 80 pontos (52 planejados e 27 adi
 | [US08 - Áudio Bilíngue - Cache](https://github.com/ES2-UFPI/Ouvi.AI/issues/9) | Escrever os testes do cache | [#94](https://github.com/ES2-UFPI/Ouvi.AI/issues/94) · [PR #130](https://github.com/ES2-UFPI/Ouvi.AI/pull/130) | 3 | <ul><li>[x] </li></ul> |
 | [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Criar o modelo PlaybackProgress, a migração e o repositório | [#95](https://github.com/ES2-UFPI/Ouvi.AI/issues/95) · [PR #122](https://github.com/ES2-UFPI/Ouvi.AI/pull/122) | 2 | <ul><li>[x] </li></ul> |
 | [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Implementar os endpoints de progresso | [#96](https://github.com/ES2-UFPI/Ouvi.AI/issues/96) · [PR #125](https://github.com/ES2-UFPI/Ouvi.AI/pull/125) | 3 | <ul><li>[x] </li></ul> |
-| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Salvar a posição durante a reprodução (front) | [#97](https://github.com/ES2-UFPI/Ouvi.AI/issues/97) | 3 | <ul><li>[ ] </li></ul> |
-| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Retomar de onde parou (front) | [#98](https://github.com/ES2-UFPI/Ouvi.AI/issues/98) | 3 | <ul><li>[ ] </li></ul> |
-| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Criar a seção "Continuar ouvindo" na tela inicial | [#99](https://github.com/ES2-UFPI/Ouvi.AI/issues/99) | 5 | <ul><li>[ ] </li></ul> |
-| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Escrever os testes do progresso | [#100](https://github.com/ES2-UFPI/Ouvi.AI/issues/100) | 2 | <ul><li>[ ] </li></ul> |
+| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Salvar a posição durante a reprodução (front) | [#97](https://github.com/ES2-UFPI/Ouvi.AI/issues/97) · [PR #139](https://github.com/ES2-UFPI/Ouvi.AI/pull/139) | 3 | <ul><li>[x] </li></ul> |
+| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Retomar de onde parou (front) | [#98](https://github.com/ES2-UFPI/Ouvi.AI/issues/98) · [PR #139](https://github.com/ES2-UFPI/Ouvi.AI/pull/139) | 3 | <ul><li>[x] </li></ul> |
+| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Criar a seção "Continuar ouvindo" na tela inicial | [#99](https://github.com/ES2-UFPI/Ouvi.AI/issues/99) · [PR #139](https://github.com/ES2-UFPI/Ouvi.AI/pull/139) | 5 | <ul><li>[x] </li></ul> |
+| [US09 - Player - Retomar posição](https://github.com/ES2-UFPI/Ouvi.AI/issues/10) | Escrever os testes do progresso | [#100](https://github.com/ES2-UFPI/Ouvi.AI/issues/100) · [PR #122](https://github.com/ES2-UFPI/Ouvi.AI/pull/122) · [PR #125](https://github.com/ES2-UFPI/Ouvi.AI/pull/125) | 2 | <ul><li>[x] </li></ul> |
 | [US01 - Infraestrutura](https://github.com/ES2-UFPI/Ouvi.AI/issues/3) | Configurar integração contínua com GitHub Actions (backend e frontend) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 3 | <ul><li>[x] </li></ul> |
 | [US02 - Conta e Acesso](https://github.com/ES2-UFPI/Ouvi.AI/issues/4) | Escrever os testes de autenticação, conta e segurança (US02) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 3 | <ul><li>[x] </li></ul> |
 | [US04 - Filtro de Audição](https://github.com/ES2-UFPI/Ouvi.AI/issues/5) | Escrever os testes de filtros, histórias e saúde da API (US04) | [PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116) | 3 | <ul><li>[x] </li></ul> |
@@ -167,25 +169,25 @@ A velocidade da 1ª Iteração foi de cerca de 80 pontos (52 planejados e 27 adi
 **Pontos por membro:** Allyson 32 · Jeovando 31 · Arielly 30 · **Total 93**
 
 ## Tarefas candidatas a adiantar
-Se a equipe terminar o planejado antes do prazo, estas tarefas podem ser adiantadas. Elas **não** entram nos 93 pontos da iteração. O que não for concluído permanece no backlog do produto.
+Se a equipe terminasse o planejado antes do prazo, estas tarefas poderiam ser adiantadas. Elas **não** entram nos 93 pontos da iteração. **Todas foram concluídas nesta iteração** (57 pontos a mais), o que adianta as histórias US10 e US11 da próxima iteração.
 
 | Backlog Item | Atividade | Issues | Pontos | Finalizada |
 |:---|:---|:---|:---|:---|
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Estender o contrato do filtro (palavras difíceis, nível e combinações válidas) | [#101](https://github.com/ES2-UFPI/Ouvi.AI/issues/101) | 3 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Criar o detector de palavras difíceis por frequência (Strategy) | [#102](https://github.com/ES2-UFPI/Ouvi.AI/issues/102) | 5 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Criar o dicionário português de palavras difíceis e o alinhamento | [#103](https://github.com/ES2-UFPI/Ouvi.AI/issues/103) | 5 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Anotar por tipo e evitar sobreposição entre tipos | [#104](https://github.com/ES2-UFPI/Ouvi.AI/issues/104) | 3 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Compor áudio com idioma base inglês (palavras difíceis em português) | [#105](https://github.com/ES2-UFPI/Ouvi.AI/issues/105) | 5 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Escolher a voz e validar o TTS com idioma base inglês | [#106](https://github.com/ES2-UFPI/Ouvi.AI/issues/106) | 3 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Adicionar "palavras difíceis" e o nível ao Filtro de Audição (front) | [#107](https://github.com/ES2-UFPI/Ouvi.AI/issues/107) | 3 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Destacar as trocas no player com idioma base inglês (front) | [#108](https://github.com/ES2-UFPI/Ouvi.AI/issues/108) | 3 | <ul><li>[ ] </li></ul> |
-| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Escrever os testes do detector e do compositor em inglês | [#109](https://github.com/ES2-UFPI/Ouvi.AI/issues/109) | 3 | <ul><li>[ ] </li></ul> |
-| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Criar a estratégia de vocabulário avançado (português com palavras em inglês) | [#110](https://github.com/ES2-UFPI/Ouvi.AI/issues/110) | 5 | <ul><li>[ ] </li></ul> |
-| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Criar a curva de densidade crescente e o campo de progressão no filtro | [#111](https://github.com/ES2-UFPI/Ouvi.AI/issues/111) | 5 | <ul><li>[ ] </li></ul> |
-| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Integrar a curva ao compositor e à geração de áudio | [#112](https://github.com/ES2-UFPI/Ouvi.AI/issues/112) | 3 | <ul><li>[ ] </li></ul> |
-| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Adicionar "vocabulário avançado" e densidade crescente ao Filtro (front) | [#113](https://github.com/ES2-UFPI/Ouvi.AI/issues/113) | 5 | <ul><li>[ ] </li></ul> |
-| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Mostrar o indicador de densidade no player (front) | [#114](https://github.com/ES2-UFPI/Ouvi.AI/issues/114) | 3 | <ul><li>[ ] </li></ul> |
-| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Escrever os testes da curva e do Cenário C | [#115](https://github.com/ES2-UFPI/Ouvi.AI/issues/115) | 3 | <ul><li>[ ] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Estender o contrato do filtro (palavras difíceis, nível e combinações válidas) | [#101](https://github.com/ES2-UFPI/Ouvi.AI/issues/101) · [PR #131](https://github.com/ES2-UFPI/Ouvi.AI/pull/131) | 3 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Criar o detector de palavras difíceis por frequência (Strategy) | [#102](https://github.com/ES2-UFPI/Ouvi.AI/issues/102) · [PR #131](https://github.com/ES2-UFPI/Ouvi.AI/pull/131) | 5 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Criar o dicionário português de palavras difíceis e o alinhamento | [#103](https://github.com/ES2-UFPI/Ouvi.AI/issues/103) · [PR #131](https://github.com/ES2-UFPI/Ouvi.AI/pull/131) | 5 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Anotar por tipo e evitar sobreposição entre tipos | [#104](https://github.com/ES2-UFPI/Ouvi.AI/issues/104) · [PR #131](https://github.com/ES2-UFPI/Ouvi.AI/pull/131) | 3 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Compor áudio com idioma base inglês (palavras difíceis em português) | [#105](https://github.com/ES2-UFPI/Ouvi.AI/issues/105) · [PR #131](https://github.com/ES2-UFPI/Ouvi.AI/pull/131) | 5 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Escolher a voz e validar o TTS com idioma base inglês | [#106](https://github.com/ES2-UFPI/Ouvi.AI/issues/106) · [PR #138](https://github.com/ES2-UFPI/Ouvi.AI/pull/138) | 3 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Adicionar "palavras difíceis" e o nível ao Filtro de Audição (front) | [#107](https://github.com/ES2-UFPI/Ouvi.AI/issues/107) · [PR #132](https://github.com/ES2-UFPI/Ouvi.AI/pull/132) | 3 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Destacar as trocas no player com idioma base inglês (front) | [#108](https://github.com/ES2-UFPI/Ouvi.AI/issues/108) · [PR #132](https://github.com/ES2-UFPI/Ouvi.AI/pull/132) | 3 | <ul><li>[x] </li></ul> |
+| [US10 - Áudio Bilíngue (Cenário B)](https://github.com/ES2-UFPI/Ouvi.AI/issues/11) | Escrever os testes do detector e do compositor em inglês | [#109](https://github.com/ES2-UFPI/Ouvi.AI/issues/109) · [PR #131](https://github.com/ES2-UFPI/Ouvi.AI/pull/131) | 3 | <ul><li>[x] </li></ul> |
+| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Criar a estratégia de vocabulário avançado (português com palavras em inglês) | [#110](https://github.com/ES2-UFPI/Ouvi.AI/issues/110) · [PR #136](https://github.com/ES2-UFPI/Ouvi.AI/pull/136) | 5 | <ul><li>[x] </li></ul> |
+| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Criar a curva de densidade crescente e o campo de progressão no filtro | [#111](https://github.com/ES2-UFPI/Ouvi.AI/issues/111) · [PR #136](https://github.com/ES2-UFPI/Ouvi.AI/pull/136) | 5 | <ul><li>[x] </li></ul> |
+| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Integrar a curva ao compositor e à geração de áudio | [#112](https://github.com/ES2-UFPI/Ouvi.AI/issues/112) · [PR #136](https://github.com/ES2-UFPI/Ouvi.AI/pull/136) | 3 | <ul><li>[x] </li></ul> |
+| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Adicionar "vocabulário avançado" e densidade crescente ao Filtro (front) | [#113](https://github.com/ES2-UFPI/Ouvi.AI/issues/113) · [PR #136](https://github.com/ES2-UFPI/Ouvi.AI/pull/136) | 5 | <ul><li>[x] </li></ul> |
+| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Mostrar o indicador de densidade no player (front) | [#114](https://github.com/ES2-UFPI/Ouvi.AI/issues/114) · [PR #136](https://github.com/ES2-UFPI/Ouvi.AI/pull/136) | 3 | <ul><li>[x] </li></ul> |
+| [US11 - Áudio Bilíngue (Cenário C)](https://github.com/ES2-UFPI/Ouvi.AI/issues/12) | Escrever os testes da curva e do Cenário C | [#115](https://github.com/ES2-UFPI/Ouvi.AI/issues/115) · [PR #136](https://github.com/ES2-UFPI/Ouvi.AI/pull/136) · [PR #139](https://github.com/ES2-UFPI/Ouvi.AI/pull/139) | 3 | <ul><li>[x] </li></ul> |
 
 
 
@@ -213,9 +215,32 @@ As decisões do pipeline de áudio (geração em segundo plano, áudio por frase
 | Fornecedor de TTS | Adaptadores para Azure, OpenAI e ElevenLabs | Só o `AzureTTSAdapter` ([PR #128](https://github.com/ES2-UFPI/Ouvi.AI/pull/128)), com voz multilíngue e troca de idioma por `<lang xml:lang>` no SSML; a prova de conceito com a chave real confirmou a escolha ([#81](https://github.com/ES2-UFPI/Ouvi.AI/issues/81), resultado em [Pipeline de Áudio](Pipeline-de-Audio#prova-de-conceito-do-tts-real-81)) | O Cenário A pede a troca de idioma na mesma voz, e o `<lang>` do SSML faz isso numa única chamada. Novos fornecedores entram na fábrica com uma linha. |
 | Chave do áudio gerado | Hash do texto composto + voz | O `AudioAsset` é único por frase + `rules_hash` (SHA-256 das regras do filtro) + voz ([#84](https://github.com/ES2-UFPI/Ouvi.AI/issues/84)); o arquivo em si fica no cache `AudioBlob`, pela chave do SSML ([#90](https://github.com/ES2-UFPI/Ouvi.AI/issues/90)) | O áudio depende das regras, e não do filtro: dois filtros com as mesmas regras reaproveitam o mesmo áudio. |
 
+## Sprint Review
+
+**Release:** [v0.2.0](https://github.com/ES2-UFPI/Ouvi.AI/releases/tag/v0.2.0) · **Quadro:** [Ouvi.AI (Projects)](https://github.com/orgs/ES2-UFPI/projects/133)
+
+### Planejado
+- 93 pontos: US07 (áudio bilíngue, Cenário A), US08 (cache de áudio), US09 (retomar a posição) e testes com integração contínua para o que já existia.
+- Candidatas a adiantar, fora dos 93 pontos: US10 (Cenário B) e US11 (Cenário C).
+
+### Implementado
+- **Tudo o que foi planejado (93 pontos) e as candidatas a adiantar (57 pontos), num total de 150 pontos.** As histórias US07, US08, US09, US10 e US11 foram concluídas.
+- Itens para demonstrar, do mais importante ao menos importante:
+  1. **Áudio bilíngue com a mesma voz (US07):** história em português com os phrasal verbs falados em inglês, gerada pelo Azure TTS com troca de idioma no SSML, e o player destacando os trechos trocados.
+  2. **Palavras difíceis com idioma base inglês (US10)** e **vocabulário avançado com densidade crescente (US11):** os três cenários do Filtro de Audição.
+  3. **Continuar ouvindo (US09):** o player salva a posição sozinho e a tela inicial mostra as histórias em andamento.
+  4. **Cache de áudio (US08):** frases iguais não são geradas de novo; métricas de acerto do cache e comando de limpeza.
+  5. **Testes e integração contínua:** CI no GitHub Actions a cada PR, com cobertura mínima de 80% no backend.
+- Além do planejado: áudio único da história inteira (barra de progresso única) e comando que pré-gera o áudio de todas as histórias em todos os cenários ([PR #139](https://github.com/ES2-UFPI/Ouvi.AI/pull/139)).
+
+### Feedback do Sprint Review
+- ... (preencher após a apresentação em sala)
+
 ## Avaliação do Desempenho
+Cada integrante tem 1 ponto; o total da equipe é 3 pontos (3 integrantes). Todos trabalharam de forma equilibrada, por isso a pontuação é igual.
+
 | Membro | Desempenho | Avaliação |
 |:---|:---|:---|
-| Allyson | ... | ... |
-| Jeovando | ... | ... |
-| Arielly | ... | ... |
+| [Jeovando da Silva Reis Junior](https://github.com/JeovandoJr) | Líder do Sprint e Dono do Produto: conduziu o planejamento da iteração, as estimativas e as dailies. Integração contínua e testes das funcionalidades já implementadas ([PR #116](https://github.com/ES2-UFPI/Ouvi.AI/pull/116)). Backend: interface TTSProvider com provedor falso e fábrica ([#80](https://github.com/ES2-UFPI/Ouvi.AI/issues/80)), AudioComposer com SwapStrategy e SSML ([#82](https://github.com/ES2-UFPI/Ouvi.AI/issues/82)), prévia do texto com as trocas ([#83](https://github.com/ES2-UFPI/Ouvi.AI/issues/83)), testes do pipeline de áudio ([#88](https://github.com/ES2-UFPI/Ouvi.AI/issues/88)) e voz do TTS pelo idioma base ([#106](https://github.com/ES2-UFPI/Ouvi.AI/issues/106)). Frontend: Continuar ouvindo e retomada da posição ([#97](https://github.com/ES2-UFPI/Ouvi.AI/issues/97) a [#99](https://github.com/ES2-UFPI/Ouvi.AI/issues/99)) e áudio único da história ([PR #139](https://github.com/ES2-UFPI/Ouvi.AI/pull/139)). Documentou o pipeline de áudio na wiki ([#89](https://github.com/ES2-UFPI/Ouvi.AI/issues/89)). 8 revisões de PR. | 1 |
+| [Allyson Kawã Santos da Silva](https://github.com/Devallyson) | Backend: modelo AudioAsset ([#84](https://github.com/ES2-UFPI/Ouvi.AI/issues/84)), AudioGenerationFacade ([#85](https://github.com/ES2-UFPI/Ouvi.AI/issues/85)), endpoints de geração, status e áudio por segmento ([#86](https://github.com/ES2-UFPI/Ouvi.AI/issues/86)), adaptador Azure TTS e prova de conceito ([#81](https://github.com/ES2-UFPI/Ouvi.AI/issues/81)), cache de áudio ([#90](https://github.com/ES2-UFPI/Ouvi.AI/issues/90) a [#94](https://github.com/ES2-UFPI/Ouvi.AI/issues/94)), progresso de reprodução ([#95](https://github.com/ES2-UFPI/Ouvi.AI/issues/95), [#96](https://github.com/ES2-UFPI/Ouvi.AI/issues/96), [#100](https://github.com/ES2-UFPI/Ouvi.AI/issues/100)). Adiantou as histórias US10 e US11 inteiras ([#101](https://github.com/ES2-UFPI/Ouvi.AI/issues/101) a [#115](https://github.com/ES2-UFPI/Ouvi.AI/issues/115)), com back e front. Documentou a proteção das branches e fez a release v0.2.0. 5 revisões de PR. | 1 |
+| [Arielly Cristiny Rodrigues dos Santos](https://github.com/AriellyCris) | Frontend: texto da história com os trechos trocados no player ([#87](https://github.com/ES2-UFPI/Ouvi.AI/issues/87), [PR #117](https://github.com/ES2-UFPI/Ouvi.AI/pull/117)). Principal revisora da iteração: 15 revisões de PR, cobrindo o pipeline de áudio, o cache, o progresso e os cenários B e C. | 1 |
